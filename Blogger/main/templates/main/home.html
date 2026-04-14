@@ -1,0 +1,27 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Home | Blogger{% endblock %}
+
+{% block content %}
+
+<section class="row g-4">
+    {% if blogs %}
+        {% for blog in blogs %}
+            <article class="col-12">
+                <div class="card post-card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ blog.title }}</h5>
+                        <p class="text-muted small">
+                            {{ blog.published_at|date:"F d, Y H:i" }}
+                        </p>
+                        <p class="card-text">{{ blog.content }}</p>
+                    </div>
+                </div>
+            </article>
+        {% endfor %}
+    {% else %}
+        <p>No posts yet.</p>
+    {% endif %}
+</section>
+
+{% endblock %}
