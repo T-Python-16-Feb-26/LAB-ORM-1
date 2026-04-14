@@ -1,0 +1,12 @@
+{% extends 'main/base.html' %}
+
+{% block content %}
+    <h1>إضافة منشور جديد</h1>
+    <form method="POST" class="card">
+        {% csrf_token %}
+        <p>العنوان: <br> <input type="text" name="title" style="width: 100%"></p>
+        <p>المحتوى: <br> <textarea name="content" rows="5" style="width: 100%"></textarea></p>
+        <p><input type="checkbox" name="is_published" checked> نشر الآن؟</p>
+        <button type="submit" style="background: #28a745; color: white; border: none; padding: 10px 20px; border-radius: 5px;">حفظ المنشور</button>
+    </form>
+{% endblock %}
