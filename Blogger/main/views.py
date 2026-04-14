@@ -13,7 +13,7 @@ def create_view(request:HttpRequest):
      print(request.POST)
 
      if request.method=="POST":
-          new_post=Post(title=request.POST['title'] ,content=request.POST['content'])
+          new_post=Post(title=request.POST['title'] ,content=request.POST['content'], image = request.FILES.get('image'))
           new_post.save()
 
      return render(request,'main/create_post.html')

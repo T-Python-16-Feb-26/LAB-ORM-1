@@ -6,14 +6,27 @@
 
 <div class="create-page">
     <h1>Create Your Post</h1>
-        <form action="{% url 'main:create_view'%}" class="create-post" method="post">
+        <form action="{% url 'main:create_view'%}" class="create-post" method="post" enctype="multipart/form-data">
             {%csrf_token%}
+            <div class="container-create-post">
+                <div class="left-side">
             <label for="title">Post Title:</label>
             <input type="text" name="title" id="title" placeholder="Title for your post">
             <label for="content">Post Content:</label>
             <textarea name="content" id="content"></textarea>
             <button type="submit" class="btn-submit">Publish</button>
+            </div>
+            <div class="right-side">
+                <label class="upload-box">
+                Upload your image
+                <input type="file" name="image">
+                </label>
+
+            </div>
+            
+            </div>
         </form>
+        
 </div>
 
 
