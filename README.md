@@ -16,3 +16,4 @@
   - Make sure to use static files if needed, and dynamic URL resolving when linking to your pages.
   - Generally use best practices (what you learned in previous lessons).
   - It is up to you how you design it. Use whatever means you need (colors, icons, logo, images, fonts, etc.) .
+
