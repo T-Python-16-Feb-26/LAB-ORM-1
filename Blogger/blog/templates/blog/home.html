@@ -6,6 +6,7 @@
     <div style="display: grid; gap: 1rem;">
         {% for post in posts %}
             <div class="card">
+                <img src="{{post.images.url}}" class="w-100"/>
                 <h2 style="color: var(--primary-color); margin-top: 0;">{{ post.title }}</h2>
                 <p style="color: #555; font-size: 1.1rem;">{{ post.content|linebreaks }}</p>
                 <hr style="border: 0; border-top: 1px solid #eee; margin: 1.5rem 0;">
