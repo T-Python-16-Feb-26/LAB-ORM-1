@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Blogger</title>
+
+    <link rel="stylesheet" href="{% static 'blogger/style.css' %}">
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="logo"><b>Blogger</b></div>
+
+    <div>
+        <a href="{% url 'home' %}">🏠 Home</a>
+        <a href="{% url 'drafts' %}">📄 Drafts</a>
+        <a href="{% url 'add_post' %}" class="add-btn">➕ Add Post</a>
+    </div>
+</div>
+{% block content %}
+{% endblock %}
+
+</body>
+</html
