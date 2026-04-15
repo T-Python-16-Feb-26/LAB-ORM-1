@@ -1,11 +1,11 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.http import HttpRequest, HttpResponse
-from .models import Blog
+from .models import Post
 from django.views.decorators.http import require_POST
 
 # Create your views here.
 
-def add_blog_view(request: HttpRequest):
+def add_post_view(request: HttpRequest):
     #getting the input
     if request.method == "POST":
         title = request.POST.get('title')
@@ -14,10 +14,10 @@ def add_blog_view(request: HttpRequest):
 
         #check user input
         if not title or not content:
-            return render(request, 'blogs/add_blog.html', {'error': 'Title and content are required'})
+            return render(request, 'blogs/add_post.html', {'error': 'Title and content are required'})
 
         #new record
-        Blog.objects.create(
+        Post.objects.create(
             title=title,
             content=content,
             is_published=is_published
@@ -25,20 +25,20 @@ def add_blog_view(request: HttpRequest):
 
         return redirect('main:home_view')
 
-    return render(request, "blogs/add_blog.html")
+    return render(request, "blogs/add_post.html")
 
 
 @require_POST
-def delete_blog_view(request: HttpRequest, pk:int):
+def delete_post_view(request: HttpRequest, pk:int):
     #handles if ID dosnt exist
-    blog = get_object_or_404(Blog, pk=pk)
-    blog.delete()
+    post = get_object_or_404(Post, pk=pk)
+    post.delete()
     return redirect('main:home_view')
 
 
-def update_blog_view(request: HttpRequest, pk: int):
+def update_post_view(request: HttpRequest, pk: int):
 
-    blog = get_object_or_404(Blog, pk=pk)
+    post = get_object_or_404(Post, pk=pk)
 
     if request.method == "POST":
         title = request.POST.get('title')
@@ -46,14 +46,13 @@ def update_blog_view(request: HttpRequest, pk: int):
         is_published = request.POST.get('is_published') == 'on'
 
         if not title or not content:
-            return render(request, 'blogs/update_blog.html', {'blog': blog, 'error': 'Title and content are required',})
+            return render(request, 'blogs/update_post.html', {'post': post, 'error': 'Title and content are required',})
 
-        blog.title = title
-        blog.content = content
-        blog.is_published = is_published
-        #not .update??
-        blog.save()
+        post.title = title
+        post.content = content
+        post.is_published = is_published
+        post.save()
 
         return redirect('main:home_view')
 
-    return render(request, 'blogs/update_blog.html', {'blog': blog})
+    return render(request, 'blogs/update_post.html', {'post': post})

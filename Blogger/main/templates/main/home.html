@@ -11,19 +11,19 @@
 
     <div class="d-flex align-items-center justify-content-between mb-4">
         <h1 class="h3 mb-0 fw-bold">Latest Posts</h1>
-        <a href="{% url 'blogs:add_blog_view' %}" class="btn btn-dark btn-sm">+ New Post</a>
+        <a href="{% url 'blogs:add_post_view' %}" class="btn btn-dark btn-sm">+ New Post</a>
     </div>
 
-    {% for blog in blogs %}
+    {% for post in posts %}
         <div class="card blog-card mb-4">
             <div class="card-body p-4">
-                <h2 class="card-title">{{ blog.title }}</h2>
-                <p class="card-text mt-2">{{ blog.content }}</p>
+                <h2 class="card-title">{{ post.title }}</h2>
+                <p class="card-text mt-2">{{ post.content }}</p>
                 <div class="d-flex align-items-center justify-content-between mt-3">
-                    <small class="text-muted">{{ blog.published_at|date:"F j, Y" }}</small>
+                    <small class="text-muted">{{ post.published_at|date:"F j, Y" }}</small>
                     <div class="d-flex gap-2">
-                        <a href="{% url 'blogs:update_blog_view' blog.pk %}" class="btn btn-outline-secondary btn-sm">Edit</a>
-                        <form method="POST" action="{% url 'blogs:delete_blog_view' blog.pk %}">
+                        <a href="{% url 'blogs:update_post_view' post.pk %}" class="btn btn-outline-secondary btn-sm">Edit</a>
+                        <form method="POST" action="{% url 'blogs:delete_post_view' post.pk %}">
                             {% csrf_token %}
                             <button type="submit"
                                     class="btn btn-outline-danger btn-sm"
@@ -38,7 +38,7 @@
     {% empty %}
         <div class="empty-state text-center">
             <p class="mb-3">No posts yet.</p>
-            <a href="{% url 'blogs:add_blog_view' %}" class="btn btn-dark btn-sm">Write the first one</a>
+            <a href="{% url 'blogs:add_post_view' %}" class="btn btn-dark btn-sm">Write the first one</a>
         </div>
     {% endfor %}
 
