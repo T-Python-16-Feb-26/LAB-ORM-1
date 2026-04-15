@@ -1,0 +1,75 @@
+{% extends 'main/base.html' %}
+
+{% block title %}{{ post.title }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <h1 class="display-4 fw-bold mb-4" style="color: var(--text-color);">{{ post.title }}</h1>
+            
+            <div class="d-flex justify-content-between align-items-center mb-4 opacity-75">
+                <h6>Published on: {{ post.published_at|date:"M d, Y" }}</h6>
+                <div class="gap-2 d-flex">
+                    <a href="{% url 'blog:post_update_view' post.id %}" class="btn btn-sm btn-primary">Update</a>
+                    <button class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#deleteModal">Delete</button>
+                </div>
+            </div>
+
+            <div class="mb-5 shadow rounded-4 overflow-hidden">
+                {% if post.poster and post.poster.url %}
+                    <img src="{{ post.poster.url }}" class="w-100 object-fit-cover" style="max-height: 500px;" onerror="this.src='/media/images/default.jpg'">
+                {% else %}
+                    <img src="/media/images/default.jpg" class="w-100 object-fit-cover" style="max-height: 500px;">
+                {% endif %}
+            </div>
+
+            <div class="post-body fs-5 mb-5" style="line-height: 1.8; color: var(--text-color);">
+                {{ post.content|linebreaks }}
+            </div>
+
+            {% if post.video %}
+            <div class="mb-5 p-4 rounded-4" style="background-color: var(--card-bg); border: 1px solid var(--border-color);">
+                <h4 class="mb-3">Related Video</h4>
+                <video width="100%" controls class="rounded-3">
+                    <source src="{{ post.video.url }}" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+            {% endif %}
+
+            {% if post.media %}
+            <div class="mb-5">
+                <a href="{{ post.media.url }}" class="btn btn-action py-3 px-5 w-100 shadow-sm" target="_blank">
+                    <i class="bi bi-file-pdf"></i> Download PDF Attachment
+                </a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content" style="background-color: var(--card-bg); color: var(--text-color); border: 1px solid var(--border-color); border-radius: 15px;">
+      <div class="modal-header border-0">
+        <h5 class="modal-title fw-bold">Confirm Deletion</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body text-center py-4">
+        <p class="fs-5">Are you sure you want to delete:</p>
+        <h4 class="text-accent fw-bold">"{{ post.title }}"</h4>
+        <div class="alert alert-danger d-inline-block py-1 px-3 mt-2 border-0 small" style="border-radius: 10px;">
+        <i class="bi bi-exclamation-triangle-fill me-1"></i>
+            This action is permanent and cannot be undone.
+        </div>
+      </div>
+      <div class="modal-footer border-0 justify-content-center pb-4">
+        <button type="button" class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">No, Cancel</button>
+        
+        <a href="{% url 'blog:post_delete_view' post.id %}" class="btn btn-danger rounded-pill px-4">Yes, Delete Post</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
