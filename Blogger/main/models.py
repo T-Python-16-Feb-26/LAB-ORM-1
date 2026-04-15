@@ -7,3 +7,4 @@ class Blog(models.Model):
     content = models.TextField()
     is_published = models.BooleanField(default=True)
     published_at = models.DateTimeField(auto_now_add=True)
+    blog_image = models.ImageField(upload_to='images/',default='default.jpg')
