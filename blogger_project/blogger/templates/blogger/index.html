@@ -1,0 +1,41 @@
+{% extends 'blogger/base.html' %}
+
+{% block content %}
+
+
+<div class="hero">
+    <h1>Blogger</h1>
+    <p>Write, Share, Inspire</p>
+</div>
+
+
+<h2 class="section-title">Latest Posts</h2>
+
+
+<div class="posts-grid">
+
+    {% for post in posts %}
+        <div class="post-card">
+
+            {% if post.image %}
+                <img src="{{ post.image.url }}">
+            {% endif %}
+
+            <h3>{{ post.title }}</h3>
+
+            <small>
+                {{ post.published_at|date:"d M Y - h:i A" }} | By: {{ post.author }}
+            </small>
+
+            <p>{{ post.content|truncatewords:15 }}</p>
+
+            <a href="{% url 'post_detail' post.id %}" class="show-more">
+                Show More
+            </a>
+
+        </div>
+    {% endfor %}
+
+</div>
+
+{% endblock %}

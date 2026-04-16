@@ -1,0 +1,36 @@
+{% extends 'blogger/base.html' %}
+
+{% block content %}
+
+<div class="container">
+
+    <h2 class="section-title">
+        Results for "{{ query }}"
+    </h2>
+
+    {% if results %}
+        {% for post in results %}
+            <div class="post-card">
+
+                {% if post.image %}
+                    <img src="{{ post.image.url }}">
+                {% endif %}
+
+                <h3>{{ post.title }}</h3>
+                <small>{{ post.published_at }}</small>
+
+                <p>{{ post.content|truncatewords:15 }}</p>
+
+                <a href="{% url 'post_detail' post.id %}" class="show-more">
+                    Show More
+                </a>
+
+            </div>
+        {% endfor %}
+    {% else %}
+        <p class="no-posts">No results found</p>
+    {% endif %}
+
+</div>
+
+{% endblock %}
