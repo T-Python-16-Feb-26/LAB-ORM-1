@@ -144,3 +144,11 @@
     color: #CA6180;
     font-size: 24px;
 }
+.card-title:hover {
+    text-decoration: underline;
+    color: #5D1C6A;
+}
+
+h1{
+    color: #5D1C6A;
+}
