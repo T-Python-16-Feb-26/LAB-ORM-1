@@ -1,0 +1,68 @@
+{% extends 'main/base.html' %}
+
+{% block title %}{{ blog.title }} | Blogger{% endblock %}
+
+{% block content %}
+
+<section class="row justify-content-center">
+  <div class="col-12 col-lg-9">
+    
+    <!-- Action buttons -->
+    <div class="d-flex flex-wrap gap-2 mb-4">
+      <a href="{% url 'main:home_view' %}" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left me-1"></i>Back to Home
+      </a>
+      <a href="{% url 'main:update_blog_view' blog.id %}" class="btn btn-primary">
+        <i class="bi bi-pencil-square me-1"></i>Update Blog
+      </a>
+      <a href="{% url 'main:delete_blog' blog.id %}" class="btn btn-danger">
+        <i class="bi bi-pencil-square me-1"></i>Delete Blog
+      </a>
+    </div>
+
+    <article class="card shadow-sm border-0 overflow-hidden">
+      
+      <!-- Hero image -->
+      {% if blog.blog_image %}
+        <div class="ratio ratio-16x9" style="max-height: 500px; overflow: hidden;">
+          <img 
+            src="{{ blog.blog_image.url }}" 
+            class="card-img-top img-fluid" 
+            alt="{{ blog.title }}" 
+            style="object-fit: cover; width: 100%; height: 100%;">
+        </div>
+      {% else %}
+        <div class="bg-light d-flex align-items-center justify-content-center" style="height: 300px;">
+          <i class="bi bi-journal-x text-muted fs-1"></i>
+        </div>
+      {% endif %}
+
+      <div class="card-body p-4 p-md-5">
+        <div class="mb-3">
+          <span class="badge bg-primary">Blog Post</span>
+          {% if blog.is_published %}
+            <span class="badge bg-success ms-2">Published</span>
+          {% else %}
+            <span class="badge bg-warning text-dark ms-2">Draft</span>
+          {% endif %}
+        </div>
+
+        <h1 class="display-6 fw-bold mb-3">{{ blog.title }}</h1>
+
+        <p class="text-muted mb-4">
+          <i class="bi bi-calendar-event me-1"></i>
+          {{ blog.published_at|date:"F d, Y" }}
+          <span class="mx-2">|</span>
+          <i class="bi bi-clock me-1"></i>
+          {{ blog.published_at|date:"H:i" }}
+        </p>
+
+        <div class="fs-5 lh-lg">
+          {{ blog.content|linebreaks }}
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+{% endblock %}

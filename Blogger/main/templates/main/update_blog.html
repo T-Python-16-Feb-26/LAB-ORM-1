@@ -1,0 +1,90 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Update Post | Blogger{% endblock %}
+
+{% block content %}
+
+<section class="row justify-content-center">
+  <div class="col-12 col-md-9 col-lg-8">
+    <div class="card shadow border-0">
+      
+      <div class="card-header bg-warning text-dark py-3">
+        <h4 class="mb-0">
+          <i class="bi bi-pencil-square me-2"></i>
+          Update Post
+        </h4>
+      </div>
+
+      <div class="card-body p-4">
+        <form action="{% url 'main:update_blog_view' blog.id %}" method="post" enctype="multipart/form-data">
+          {% csrf_token %}
+
+          <div class="mb-3">
+            <label for="id_title" class="form-label fw-semibold">Title</label>
+            <input
+              type="text"
+              class="form-control"
+              id="id_title"
+              name="title"
+              placeholder="Enter post title"
+              value="{{ blog.title }}"
+              required>
+          </div>
+
+          <div class="mb-3">
+            <label for="id_content" class="form-label fw-semibold">Content</label>
+            <textarea
+              class="form-control"
+              id="id_content"
+              name="content"
+              rows="8"
+              placeholder="Write your post content here..."
+              required>{{ blog.content }}</textarea>
+          </div>
+
+          <div class="mb-3">
+            <label for="id_published_at" class="form-label fw-semibold">Published Date</label>
+            <input
+              type="date"
+              class="form-control"
+              id="id_published_at"
+              name="published_at"
+              value="{{ blog.published_at|date:'Y-m-d' }}">
+          </div>
+
+          <div class="mb-3">
+            <label for="id_blog_image" class="form-label fw-semibold">Update Image</label>
+            <input
+              type="file"
+              name="blog_image"
+              id="id_blog_image"
+              class="form-control">
+          </div>
+
+          {% if blog.blog_image %}
+            <div class="mb-4">
+              <label class="form-label fw-semibold d-block">Current Image</label>
+              <img src="{{ blog.blog_image.url }}" alt="{{ blog.title }}" class="img-fluid rounded shadow-sm" style="max-height: 300px; object-fit: cover;">
+            </div>
+          {% endif %}
+
+          <div class="d-flex flex-wrap gap-2">
+            <a href="{% url 'main:detail_view' blog.id %}" class="btn btn-outline-secondary">
+              <i class="bi bi-arrow-left me-1"></i>Back to Details
+            </a>
+
+            <a href="{% url 'main:home_view' %}" class="btn btn-light border">
+              <i class="bi bi-house-door me-1"></i>Home
+            </a>
+
+            <button type="submit" class="btn btn-warning text-dark">
+              <i class="bi bi-check2-circle me-1"></i>Update Post
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
