@@ -8,7 +8,7 @@ class Post(models.Model):
 
     image = models.ImageField(upload_to='posts/', blank=True, null=True)
 
-    author = models.CharField(max_length=100)  # 👈 أضيفي هذا
+    author = models.CharField(max_length=100)  
 
     def __str__(self):
         return self.title

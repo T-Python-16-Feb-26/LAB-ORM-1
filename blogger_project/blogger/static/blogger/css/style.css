@@ -1,4 +1,4 @@
-/* ===== PAGE LAYOUT ===== */
+
 html,
 body {
     height: 100%;
@@ -16,7 +16,6 @@ main {
     flex: 1;
 }
 
-/* ===== NAVBAR ===== */
 .navbar {
     background: #1f1f1f;
     padding: 15px 40px;
@@ -25,21 +24,21 @@ main {
     align-items: center;
 }
 
-/* LOGO */
+
 .logo {
     font-size: 28px;
     font-weight: bold;
     color: white;
 }
 
-/* RIGHT SIDE */
+
 .nav-right {
     display: flex;
     align-items: center;
     gap: 10px;
 }
 
-/* LINKS */
+
 .nav-right a {
     padding: 8px 14px;
     border-radius: 8px;
@@ -57,7 +56,7 @@ main {
     background: #ddd;
 }
 
-/* SEARCH */
+
 .search-inline {
     display: flex;
     align-items: center;
@@ -80,7 +79,7 @@ main {
     color: #666;
 }
 
-/* ===== HERO ===== */
+
 .hero {
     text-align: center;
     margin-top: 80px;
@@ -99,7 +98,7 @@ main {
     margin-top: 10px;
 }
 
-/* ===== SECTION TITLE ===== */
+
 .section-title {
     color: white;
     text-align: left;
@@ -108,7 +107,7 @@ main {
     font-size: 28px;
 }
 
-/* ===== POSTS GRID ===== */
+
 .posts-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -116,7 +115,7 @@ main {
     padding: 0 60px 40px;
 }
 
-/* ===== POST CARD ===== */
+
 .post-card {
     background: #1e1e1e;
     padding: 20px;
@@ -130,7 +129,6 @@ main {
     transform: translateY(-5px);
 }
 
-/* ===== IMAGE ===== */
 .post-card img {
     width: 100%;
     height: 200px;
@@ -140,7 +138,7 @@ main {
     background: transparent;
 }
 
-/* ===== TEXT ===== */
+
 .post-card h3 {
     font-size: 22px;
 }
@@ -150,7 +148,6 @@ main {
     color: white;
 }
 
-/* ===== SHOW MORE ===== */
 .show-more {
     color: #6c63ff;
     font-weight: bold;
@@ -161,7 +158,7 @@ main {
     opacity: 0.7;
 }
 
-/* ===== FORM ===== */
+
 form:not(.search-inline) {
     background: #1e1e1e;
     padding: 25px;
@@ -192,7 +189,6 @@ form:not(.search-inline) textarea {
     box-sizing: border-box;
 }
 
-/* ===== BUTTON ===== */
 button {
     width: 100%;
     padding: 12px;
@@ -208,7 +204,7 @@ button:hover {
     background: #3b3fc0;
 }
 
-/* ===== ACTIONS ===== */
+
 .actions {
     margin-top: 15px;
 }
@@ -236,7 +232,7 @@ button:hover {
     opacity: 0.8;
 }
 
-/* ===== EMPTY ===== */
+
 .no-posts {
     color: white;
     font-size: 20px;
@@ -244,7 +240,7 @@ button:hover {
     margin-top: 100px;
 }
 
-/* ===== FOOTER ===== */
+
 .footer {
     background: #1f1f1f;
     padding: 25px 40px;
@@ -291,7 +287,7 @@ button:hover {
     margin: 0;
 }
 
-/* ===== RESPONSIVE ===== */
+
 @media (max-width: 1024px) {
     .posts-grid {
         grid-template-columns: repeat(2, 1fr);

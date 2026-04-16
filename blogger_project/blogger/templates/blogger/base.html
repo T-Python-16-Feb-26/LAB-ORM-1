@@ -3,17 +3,17 @@
 <html>
 <head>
     <title>Blogger</title>
-    <link rel="stylesheet" href="{% static 'blogger/style.css' %}?v=999">
+    <link rel="stylesheet" href="{% static 'blogger/css/style.css' %}?v=999">
 </head>
 
 <body>
 
 <div class="navbar">
 
-    <!-- LOGO -->
+   
     <div class="logo">Blogger</div>
 
-    <!-- RIGHT SIDE -->
+ 
     <div class="nav-right">
 
         <a href="{% url 'home' %}">Home</a>
@@ -22,7 +22,7 @@
         <a href="{% url 'about' %}">About</a>
         <a href="{% url 'contact' %}">Contact</a>
 
-        <!-- SEARCH -->
+       
         <div class="search-wrapper">
             <form action="{% url 'search' %}" method="GET" class="search-inline">
                 <input type="text" name="q" placeholder="Search">
@@ -33,13 +33,12 @@
 
 </div>
 
-<!-- CONTENT -->
+
 <main>
     {% block content %}
     {% endblock %}
 </main>
 
-<!-- ✅ FOOTER (برررررا البلوك) -->
 <footer class="footer">
 
     <div class="footer-content">
