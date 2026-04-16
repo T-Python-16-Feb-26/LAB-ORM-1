@@ -11,17 +11,27 @@ def add_post_view(request: HttpRequest):
         title = request.POST.get('title')
         content = request.POST.get('content')
         is_published = request.POST.get('is_published') == 'on'
+        image = request.FILES.get('image')
 
         #check user input
         if not title or not content:
             return render(request, 'blogs/add_post.html', {'error': 'Title and content are required'})
 
         #new record
-        Post.objects.create(
-            title=title,
-            content=content,
-            is_published=is_published
-        )
+        if image:
+            Post.objects.create(
+                title=title,
+                content=content,
+                is_published=is_published,
+                image=image
+            )
+        else:
+            Post.objects.create(
+                title=title,
+                content=content,
+                is_published=is_published
+                # image will use the default value
+            )
 
         return redirect('main:home_view')
 

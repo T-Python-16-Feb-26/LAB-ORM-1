@@ -17,6 +17,12 @@
     {% for post in posts %}
         <div class="card blog-card mb-4">
             <div class="card-body p-4">
+                <div class="card-img-container">
+                    {% if post.image %}
+                        <img src="{{post.image.url}}" class="card-img">
+                    {% endif %}
+                </div>
+                
                 <h2 class="card-title">{{ post.title }}</h2>
                 <p class="card-text mt-2">{{ post.content }}</p>
                 <div class="d-flex align-items-center justify-content-between mt-3">
