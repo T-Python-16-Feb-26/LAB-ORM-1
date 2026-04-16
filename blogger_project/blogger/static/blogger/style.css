@@ -1,74 +1,178 @@
+/* ===== PAGE LAYOUT ===== */
+html,
+body {
+    height: 100%;
+}
 
 body {
     background: #121212;
     font-family: 'Segoe UI', Tahoma;
     margin: 0;
+    display: flex;
+    flex-direction: column;
 }
 
+main {
+    flex: 1;
+}
 
+/* ===== NAVBAR ===== */
 .navbar {
     background: #1f1f1f;
-    padding: 15px 30px;
-    color: white;
+    padding: 15px 40px;
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
-.navbar a {
-    margin-left: 10px;
+/* LOGO */
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: white;
+}
+
+/* RIGHT SIDE */
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* LINKS */
+.nav-right a {
     padding: 8px 14px;
     border-radius: 8px;
     background: white;
+    color: black;
     text-decoration: none;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    height: 34px;
+    box-sizing: border-box;
+}
+
+.nav-right a:hover {
+    background: #ddd;
+}
+
+/* SEARCH */
+.search-inline {
+    display: flex;
+    align-items: center;
+}
+
+.search-inline input {
+    height: 34px;
+    width: 140px;
+    padding: 0 14px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    background: white;
     color: black;
     font-weight: bold;
+    box-sizing: border-box;
 }
 
-
-.container {
-    width: 40%;
-    margin: 100px auto;
+.search-inline input::placeholder {
+    color: #666;
 }
 
+/* ===== HERO ===== */
+.hero {
+    text-align: center;
+    margin-top: 80px;
+    margin-bottom: 40px;
+}
 
+.hero h1 {
+    font-size: 60px;
+    color: white;
+    margin: 0;
+}
+
+.hero p {
+    color: #aaa;
+    font-size: 20px;
+    margin-top: 10px;
+}
+
+/* ===== SECTION TITLE ===== */
 .section-title {
     color: white;
-    font-size: 30px;
-    margin-bottom: 25px;
-    text-align: center;
+    text-align: left;
+    margin-left: 60px;
+    margin-bottom: 20px;
+    font-size: 28px;
 }
 
+/* ===== POSTS GRID ===== */
+.posts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    padding: 0 60px 40px;
+}
 
+/* ===== POST CARD ===== */
 .post-card {
     background: #1e1e1e;
-    border-radius: 12px;
     padding: 20px;
-    margin-top: 20px;
-    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    border-radius: 12px;
+    color: white;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+    transition: transform 0.2s;
+}
+
+.post-card:hover {
+    transform: translateY(-5px);
+}
+
+/* ===== IMAGE ===== */
+.post-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    background: transparent;
+}
+
+/* ===== TEXT ===== */
+.post-card h3 {
+    font-size: 22px;
+}
+
+.post-card p,
+.post-card small {
     color: white;
 }
 
-.post-card img {
-    width: 100%;
-    border-radius: 10px;
-    margin-bottom: 10px;
+/* ===== SHOW MORE ===== */
+.show-more {
+    color: #6c63ff;
+    font-weight: bold;
+    text-decoration: none;
 }
 
+.show-more:hover {
+    opacity: 0.7;
+}
 
-form {
+/* ===== FORM ===== */
+form:not(.search-inline) {
     background: #1e1e1e;
     padding: 25px;
     border-radius: 12px;
-    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
 }
-
 
 form p {
     display: flex;
     flex-direction: column;
 }
-
 
 form label {
     color: white;
@@ -77,8 +181,8 @@ form label {
     font-weight: bold;
 }
 
-
-input, textarea {
+form:not(.search-inline) input,
+form:not(.search-inline) textarea {
     width: 100%;
     padding: 12px;
     margin-bottom: 15px;
@@ -88,7 +192,7 @@ input, textarea {
     box-sizing: border-box;
 }
 
-
+/* ===== BUTTON ===== */
 button {
     width: 100%;
     padding: 12px;
@@ -100,36 +204,14 @@ button {
     cursor: pointer;
 }
 
-
-.no-posts {
-    color: white;
-    font-size: 20px;
-    text-align: center;
-    margin-top: 100px;
-}
-
-
-.post-card h3 {
-    font-size: 22px;
-}
-
-
 button:hover {
     background: #3b3fc0;
 }
 
-.navbar a:hover {
-    background: #ddd;
-}
-.logo {
-    font-size: 28px;  
-    font-weight: bold;
-}
-
+/* ===== ACTIONS ===== */
 .actions {
     margin-top: 15px;
 }
-
 
 .btn {
     display: inline-block;
@@ -140,19 +222,104 @@ button:hover {
     margin-right: 5px;
 }
 
-
 .edit-btn {
     background: #4e54c8;
     color: white;
 }
-
 
 .delete-btn {
     background: #e53935;
     color: white;
 }
 
-
 .btn:hover {
     opacity: 0.8;
+}
+
+/* ===== EMPTY ===== */
+.no-posts {
+    color: white;
+    font-size: 20px;
+    text-align: center;
+    margin-top: 100px;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+    background: #1f1f1f;
+    padding: 25px 40px;
+    color: white;
+    margin-top: auto;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.footer-left h3 {
+    margin: 0;
+}
+
+.footer-left p {
+    color: #aaa;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.footer-links {
+    display: flex;
+    gap: 15px;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+}
+
+.footer-links a:hover {
+    color: #6c63ff;
+}
+
+.footer-right p {
+    font-size: 14px;
+    color: #aaa;
+    margin: 0;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+    .posts-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar,
+    .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .nav-right {
+        flex-wrap: wrap;
+    }
+
+    .posts-grid {
+        grid-template-columns: 1fr;
+        padding: 0 20px 30px;
+    }
+
+    .section-title {
+        margin-left: 20px;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
 }

@@ -4,12 +4,12 @@ from .forms import PostForm
 
 
 def home(request):
-    posts = Post.objects.filter(is_published=True)
+    posts = Post.objects.filter(is_published=True).order_by('-published_at')
     return render(request, 'blogger/index.html', {'posts': posts})
 
 
 def drafts(request):
-    posts = Post.objects.filter(is_published=False)
+    posts = Post.objects.filter(is_published=False).order_by('-published_at')
     return render(request, 'blogger/drafts.html', {'posts': posts})
 
 
@@ -43,3 +43,28 @@ def delete_post(request, id):
     post = get_object_or_404(Post, id=id)
     post.delete()
     return redirect('home')
+
+
+
+def post_detail(request, id):
+    post = get_object_or_404(Post, id=id)
+    return render(request, 'blogger/detail.html', {'post': post})
+
+def about(request):
+    return render(request, 'blogger/about.html')
+
+
+def contact(request):
+    return render(request, 'blogger/contact.html')
+
+def search(request):
+    query = request.GET.get('q')
+    results = []
+
+    if query:
+        results = Post.objects.filter(title__icontains=query)
+
+    return render(request, 'blogger/search.html', {
+        'query': query,
+        'results': results
+    })
