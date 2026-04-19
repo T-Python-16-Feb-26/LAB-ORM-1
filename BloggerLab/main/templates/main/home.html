@@ -1,0 +1,21 @@
+{% extends "main/base.html" %}
+
+{% block content%}
+<h1>Welcome to BloggerLab!</h1>
+
+    {% for Blogs in Blogs  %}
+    
+    <div class="card mb-3">
+        <a href="{% url 'noter:blog_details_view' Blogs.id %}">
+        <div class="card-body">
+            <h5 class="card-title">{{ Blogs.title }}</h5>
+            {% if Blogs.image %}
+            <img src="{{ Blogs.image.url }}" class="card-img-top w-50" alt="Blog Image">
+            {% endif %}
+            <p class="card-text"><small class="text-muted">Created at: {{ Blogs.published_at }}</small></p>
+        </div>
+        </a>
+    </div>
+    {% endfor %}
+
+{%endblock%}
