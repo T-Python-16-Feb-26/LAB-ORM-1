@@ -1,0 +1,46 @@
+{% extends 'main/base.html'%}
+
+{% block title %}Create Post{% endblock %}
+
+{% block content %}
+
+<div class="create-page">
+    <h1>Update Your Post</h1>
+
+    <form action="{% url 'posts:post_update_view' post.id %}" class="create-post" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="container-create-post">
+
+            <div class="left-side">
+                <label for="title">Post Title:</label>
+                <input type="text" name="title" id="title" placeholder="Title for your post" value="{{ post.title }}">
+
+                <label for="content">Post Content:</label>
+                <textarea name="content" id="content">{{ post.content }}</textarea>
+
+                <button type="submit" class="btn-submit">Update Post</button>
+            </div>
+
+            <div class="right-side">
+                {% if post.image %}
+                <img src="{{ post.image.url }}" id="previewImage" style="width:100%; margin-bottom:10px; border-radius:10px;">
+                {% else %}
+                <img id="previewImage" style="width:100%; margin-bottom:10px; border-radius:10px; display:none;">
+                {% endif %}
+
+                <label class="upload-box">
+                    Upload your image
+                    <input type="file" name="image" id="imageInput">
+                </label>
+
+            </div>
+
+        </div>
+    </form>
+</div>
+
+
+
+
+{% endblock %}
